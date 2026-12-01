@@ -4,7 +4,31 @@
 
 ## 项目界面
 
-权限管理页面截图待补入 `docs/images/permissions-page.png`。本机数据库迁移和前后端重启已完成；健康接口和带管理员令牌的权限列表 API 已验证。当前内嵌浏览器会话已退出到登录页，尚未重新登录以拍摄已授权的管理页面。
+以下截图展示管理台的主要页面：登录、工作台、用户管理、角色管理、权限菜单和操作日志。
+
+### 登录
+
+![登录页面](docs/images/login.png)
+
+### 工作台
+
+![工作台页面](docs/images/dashboard.png)
+
+### 用户管理
+
+![用户管理页面](docs/images/users.png)
+
+### 角色管理
+
+![角色管理页面](docs/images/roles.png)
+
+### 权限菜单
+
+![权限菜单页面](docs/images/permissions.png)
+
+### 操作日志
+
+![操作日志页面](docs/images/audit-logs.png)
 
 ## 功能
 
