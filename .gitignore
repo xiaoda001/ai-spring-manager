@@ -1,0 +1,14 @@
+# 本地项目规划笔记，不作为代码提交。
+.ppd/
+
+# Java 编译和打包产物。
+backend/target/
+
+# 前端依赖目录和构建产物。
+frontend/node_modules/
+frontend/dist/
+
+# 本机密钥与环境变量文件；只保留可分享的示例模板。
+.env
+**/.env
+!.env.example

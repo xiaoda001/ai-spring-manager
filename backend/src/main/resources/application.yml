@@ -1,0 +1,31 @@
+server:
+  # Spring Boot API 的本地监听端口；Vite 开发代理也指向此端口。
+  port: 8080
+
+spring:
+  config:
+    # 从 backend 目录启动时读取项目根目录的 .env；该文件不提交到仓库。
+    import: optional:file:../.env[.properties]
+  application:
+    name: ai-spring-manager-api
+  datasource:
+    # 本机 MySQL 地址和凭据优先从根目录 .env 读取，也可用系统环境变量覆盖。
+    url: ${DB_URL:jdbc:mysql://localhost:3306/ai_spring_manager?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  flyway:
+    # 现有数据库首次启用时以 V1 为基线，仅执行后续增量迁移；新库会完整执行所有迁移。
+    baseline-on-migrate: true
+    baseline-version: 1
+
+app:
+  security:
+    # JWT 密钥和初始管理员密码只从本机 .env 读取，不写入代码或数据库明文。
+    jwt-secret-base64: ${JWT_SECRET_BASE64}
+    initial-admin-account: ${INITIAL_ADMIN_ACCOUNT:lin.xiao}
+    initial-admin-password: ${INITIAL_ADMIN_PASSWORD:}
+
+mybatis:
+  configuration:
+    # 例如把数据库的 display_name 自动映射到 Java 的 displayName。
+    map-underscore-to-camel-case: true
